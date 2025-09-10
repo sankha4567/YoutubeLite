@@ -1,0 +1,125 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --header-bg: #f9f9f9;
+  --card-bg: #ffffff;
+  --border-color: #e5e5e5;
+  --youtube-color: #000000;
+  --hover-bg: #f0f0f0;
+}
+
+.dark {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --header-bg: #282828;
+  --card-bg: #1f1f1f;
+  --border-color: #333333;
+  --youtube-color: #ff0000;
+  --hover-bg: #404040;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.header {
+  background-color: var(--header-bg);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.sidebar {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.sidebar h2 {
+  color: var(--text-color);
+}
+
+.sidebar li {
+  color: var(--text-color);
+}
+
+.sidebar li:hover {
+  background-color: var(--hover-bg);
+}
+
+.suggestions {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.suggestions li:hover {
+  background-color: var(--hover-bg);
+}
+
+.livechat {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.comment {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.replies {
+  border-left-color: var(--border-color);
+}
+
+.input-border {
+  border-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.input-border::placeholder {
+  color: var(--text-color);
+}
+
+.button-bg {
+  background-color: var(--header-bg);
+  color: var(--text-color);
+}
+
+.suggestions li {
+  color: var(--text-color);
+}
+
+.youtube-text {
+  color: var(--youtube-color);
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.sidebar-button {
+  background-color: var(--header-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+.dark .sidebar li {
+  background-color: white;
+  color: black;
+}
+
+.dark .sidebar h2 {
+.dark .sidebar li:hover {
+  background-color: #e0e0e0;
+.dark .sidebar {
+  background-color: white;
+.button-span {
+  color: white;
+}
+
+.dark .button-span {
+  color: black;
+}
+}
+}
+  color: black;
+}
+}

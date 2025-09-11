@@ -12,14 +12,17 @@ const PORT = process.env.PORT || 5000;
 const app = express();
 app.use(helmet());
 app.use(hpp());
+
+// ✅ Rate limiting
 const limiter = rateLimit({
   windowMs: 8 * 60 * 1000, // 8 minutes
-  limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
-  standardHeaders: "draft-8", // draft-6: `RateLimit-*` headers; draft-7 & draft-8: combined `RateLimit` header
-  legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
-  // store: ... , // Redis, Memcached, etc. See below.
+  limit: 100,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
 });
 app.use(limiter);
+
+// ✅ Input sanitization
 app.use(
   sanitizer.clean({
     xss: true,
@@ -27,25 +30,29 @@ app.use(
     sql: true,
   })
 );
+
 const API_KEY = process.env.GOOGLE_API_KEY;
+
+// ✅ Whitelist CORS Origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://youtube-lite-nine.vercel.app",
+];
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH", "HEAD"],
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-      "X-Requested-With",
-      "device-remember-token",
-      "Access-Control-Allow-Origin",
-      "Origin",
-      "Accept",
-    ],
   })
 );
 
+// 🔎 Search API
 app.get("/api/search", async (req, res) => {
   const q = req.query.q;
   if (!q) {
@@ -63,14 +70,19 @@ app.get("/api/search", async (req, res) => {
   }
 });
 
+// 🎥 Popular videos API
 app.get("/api/videos", async (req, res) => {
   const url = `https://youtube.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&chart=mostPopular&maxResults=50&regionCode=IN&key=${API_KEY}`;
 
-  const response = await fetch(url);
-  const data = await response.json();
-  res.json(data);
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch videos" });
+  }
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on PORT ${PORT}`);
+  console.log(`🚀 Server running on PORT ${PORT}`);
 });

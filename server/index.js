@@ -33,24 +33,8 @@ app.use(
 
 const API_KEY = process.env.GOOGLE_API_KEY;
 
-// ✅ Whitelist CORS Origins
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://youtube-lite-nine.vercel.app",
-];
-
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-    credentials: true,
-  })
-);
+// ✅ Allow ALL origins (testing mode)
+app.use(cors({ origin: "*" }));
 
 // 🔎 Search API
 app.get("/api/search", async (req, res) => {

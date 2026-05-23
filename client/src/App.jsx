@@ -1,11 +1,8 @@
-import { useState } from 'react'
-
 import './App.css'
-import Head from './components/Head';
 import Body from './components/Body';
 import { Provider } from 'react-redux';
 import store from './utils/store';
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Watchpage from './components/Watchpage';
 import Maincontainer from "./components/Maincontainer"
 import Demo from './components/Demo';
@@ -40,10 +37,7 @@ function App() {
 
   return (
     <Provider store={store}>
-      <Head></Head>
       <RouterProvider router={appRouter}/>
-      {/* here component changes as per thr routes */}
-      
     </Provider>
   )
 }

@@ -52,25 +52,29 @@ body {
 
 .suggestions {
   background-color: var(--card-bg);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
 }
 
 .suggestions li:hover {
   background-color: var(--hover-bg);
+  border-radius: 0.5rem;
 }
 
 .livechat {
   background-color: var(--card-bg);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
 }
 
 .comment {
   background-color: var(--card-bg);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
 }
 
 .replies {
-  border-left-color: var(--border-color);
+  border-left: 2px solid var(--border-color);
 }
 
 .input-border {
@@ -101,25 +105,17 @@ body {
   background-color: var(--header-bg);
   color: var(--text-color);
   border: 1px solid var(--border-color);
-.dark .sidebar li {
-  background-color: white;
-  color: black;
 }
 
-.dark .sidebar h2 {
-.dark .sidebar li:hover {
-  background-color: #e0e0e0;
-.dark .sidebar {
-  background-color: white;
 .button-span {
-  color: white;
+  color: var(--text-color);
 }
 
-.dark .button-span {
-  color: black;
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-}
-}
-  color: black;
-}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

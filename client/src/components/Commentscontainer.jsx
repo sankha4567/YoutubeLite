@@ -90,48 +90,44 @@ const Comment = ({ data }) => {
   // eslint-disable-next-line react/prop-types
   const { name, text } = data;
   return (
-    <div className="flex shadow-sm rounded-lg my-2 comment">
-      <img
-        alt="user"
-        src="http://iconpacks.net/icons/2/free-user-icon-3296-thumb.png"
-        className="w-12 h-12"
-      ></img>
-      <div className="px-3">
-        <p className="font-bold">{name}</p>
-        <p>{text}</p>
+    <div className="flex items-start gap-3 p-3 rounded-xl my-2 comment">
+      <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-[var(--border-color)]">
+        <img
+          alt="user"
+          src="https://www.iconpacks.net/icons/2/free-user-icon-3296-thumb.png"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <p className="font-semibold text-sm">{name}</p>
+        <p className="text-sm mt-0.5 opacity-80">{text}</p>
       </div>
     </div>
   );
 };
 // eslint-disable-next-line react/prop-types
-const CommentList = ({comments}) => {
+const CommentList = ({ comments }) => {
   return (
-  <>
-    {
-    // eslint-disable-next-line react/prop-types
-    comments?.map((comment,index) => {
-      return (
+    <>
+      {comments?.map((comment, index) => (
         <div key={index}>
-      <Comment  data={comment}></Comment>
-      <div className="pl-5 border ml-5 replies">
-      <CommentList comments={comment.replies}/>
-
-
-      </div>
-
-      </div>
-      )
-    })}
-  </>
+          <Comment data={comment} />
+          {comment.replies?.length > 0 && (
+            <div className="pl-4 ml-5 my-1 replies">
+              <CommentList comments={comment.replies} />
+            </div>
+          )}
+        </div>
+      ))}
+    </>
   );
 };
 
 const Commentscontainer = () => {
   return (
-    <div className="m-5 p-2 ">
-      <h1 className="text-2xl font-bold">Comments:</h1>
-      {/* <Comment data={commentsData[0]}></Comment> */}
-      <CommentList comments={commentsData}></CommentList>
+    <div className="m-5 p-4 rounded-2xl" style={{ backgroundColor: "var(--card-bg)", color: "var(--text-color)" }}>
+      <h1 className="text-xl font-bold mb-4">Comments</h1>
+      <CommentList comments={commentsData} />
     </div>
   );
 };

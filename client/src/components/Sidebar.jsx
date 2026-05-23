@@ -6,70 +6,56 @@ const Sidebar = () => {
   const isMenuOpen=useSelector(store => store.app.isMenuOpen);
   if(!isMenuOpen)return null;
   return (
-    <div className="w-64 h-screen shadow-xl rounded-2xl p-6 flex flex-col space-y-6 sidebar">
+    <div className="w-56 flex-shrink-0 h-screen shadow-xl p-4 flex flex-col gap-5 sidebar overflow-y-auto scrollbar-hide">
       {/* Navigation */}
       <div>
-        <h2 className="uppercase text-xs font-semibold mb-3">
+        <h2 className="uppercase text-[10px] font-bold tracking-widest mb-2 opacity-50" style={{ color: "var(--text-color)" }}>
           Menu
         </h2>
-        <ul className="space-y-2">
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🏠 Dashboard
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            📑 Projects
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            💬 Messages
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            ⚙️ Settings
-          </li>
+        <ul className="space-y-1">
+          {[["🏠","Home"],["📑","Subscriptions"],["💬","Messages"],["⚙️","Settings"]].map(([icon, label]) => (
+            <li key={label} className="flex items-center gap-3 p-2 rounded-xl cursor-pointer font-medium text-sm transition-colors hover:bg-[var(--hover-bg)]" style={{ color: "var(--text-color)" }}>
+              <span className="text-base">{icon}</span>{label}
+            </li>
+          ))}
         </ul>
       </div>
 
-      {/* Your Section */}
+      <div className="border-t border-[var(--border-color)]" />
+
+      {/* Your Stuff */}
       <div>
-        <h2 className="uppercase text-xs font-semibold mb-3">
+        <h2 className="uppercase text-[10px] font-bold tracking-widest mb-2 opacity-50" style={{ color: "var(--text-color)" }}>
           Your Stuff
         </h2>
-        <ul className="space-y-2">
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            ⭐ Favorites
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            📂 Collections
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🕒 Recent
-          </li>
+        <ul className="space-y-1">
+          {[["⭐","Favorites"],["📂","Collections"],["🕒","Recent"]].map(([icon, label]) => (
+            <li key={label} className="flex items-center gap-3 p-2 rounded-xl cursor-pointer font-medium text-sm transition-colors hover:bg-[var(--hover-bg)]" style={{ color: "var(--text-color)" }}>
+              <span className="text-base">{icon}</span>{label}
+            </li>
+          ))}
         </ul>
       </div>
 
-      {/* Subscription Section */}
+      <div className="border-t border-[var(--border-color)]" />
+
+      {/* Explore */}
       <div>
-        <h2 className="uppercase text-xs font-semibold mb-3">
+        <h2 className="uppercase text-[10px] font-bold tracking-widest mb-2 opacity-50" style={{ color: "var(--text-color)" }}>
           Explore
         </h2>
-        <ul className="space-y-2">
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🎵 Music
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🎮 Gaming
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🎬 Movies
-          </li>
-          <li className=" p-2 rounded-lg cursor-pointer  font-medium">
-            🏀 Sports
-          </li>
+        <ul className="space-y-1">
+          {[["🎵","Music"],["🎮","Gaming"],["🎬","Movies"],["🏀","Sports"]].map(([icon, label]) => (
+            <li key={label} className="flex items-center gap-3 p-2 rounded-xl cursor-pointer font-medium text-sm transition-colors hover:bg-[var(--hover-bg)]" style={{ color: "var(--text-color)" }}>
+              <span className="text-base">{icon}</span>{label}
+            </li>
+          ))}
         </ul>
       </div>
 
       {/* Footer */}
-      <div className="mt-auto">
-        <button className="w-full py-2 rounded-xl shadow-md hover:scale-[1.02] transition-transform font-semibold sidebar-button">
+      <div className="mt-auto pt-2">
+        <button className="w-full py-2 rounded-xl font-semibold text-sm transition-all hover:opacity-90 hover:scale-[1.02] sidebar-button">
           Upgrade 🚀
         </button>
       </div>

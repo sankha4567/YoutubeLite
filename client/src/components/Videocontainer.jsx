@@ -16,15 +16,13 @@ const Videocontainer = () => {
     setVideos(json?.items);
   };
   return (
-    <div className="flex flex-wrap">
+    <div className="grid grid-cols-4 gap-1 p-2">
       {videos.length > 0 && <AdvideoCard info={videos[0]} />}
-      {videos?.map((video) => {
-        return (
-          <Link to={"/watch?v=" + video.id} key={video.id}>
-            <Videocards info={video} />{" "}
-          </Link>
-        );
-      })}
+      {videos?.map((video) => (
+        <Link to={"/watch?v=" + video.id} key={video.id}>
+          <Videocards info={video} />
+        </Link>
+      ))}
     </div>
   );
 };

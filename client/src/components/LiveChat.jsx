@@ -23,42 +23,34 @@ const LiveChat = () => {
   }, []);
   console.log("hello from live");
   return (
-    <>
-      <div className="ml-2 p-2 w-full h-[600px] border rounded-lg overflow-y-scroll flex flex-col-reverse livechat">
+    <div className="ml-2 flex flex-col h-[600px]">
+      <div className="flex-1 p-2 rounded-t-xl overflow-y-scroll flex flex-col-reverse livechat">
         <div>
-          {chatMessages.map((chat, i) => {
-            return (
-              <ChatMessage key={i} name={chat.name} message={chat.message} />
-            );
-          })}
+          {chatMessages.map((chat, i) => (
+            <ChatMessage key={i} name={chat.name} message={chat.message} />
+          ))}
         </div>
       </div>
       <form
-        className="w-full p-2 ml-2 border rounded-lg livechat"
+        className="flex items-center gap-2 p-3 rounded-b-xl border-t-0 livechat"
         onSubmit={(e) => {
           e.preventDefault();
-          dispatch(
-            addMessage({
-              name: "Sankha Subhra Moitra",
-              message: liveUpdate,
-            })
-          );
+          dispatch(addMessage({ name: "Sankha Subhra Moitra", message: liveUpdate }));
           setLiveUpdate("");
         }}
       >
         <input
           type="text"
-          className="w-96 px-3 m-4 border livechat"
+          className="flex-1 px-3 py-2 rounded-lg border input-border bg-transparent"
+          placeholder="Say something..."
           value={liveUpdate}
-          onChange={(e) => {
-            setLiveUpdate(e.target.value);
-          }}
-        ></input>
-        <button className="px-2 bg-green-200 rounded-lg font-bold cursor-pointer">
+          onChange={(e) => setLiveUpdate(e.target.value)}
+        />
+        <button className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold cursor-pointer transition-colors">
           Send
         </button>
       </form>
-    </>
+    </div>
   );
 };
 

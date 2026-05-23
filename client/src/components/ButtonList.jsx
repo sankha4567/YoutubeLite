@@ -17,12 +17,10 @@ const items = [
 
 const ButtonList = () => {
   return (
-    <div className='flex'>
-     {
-      items?.map((item,index)=>{
-       return  <Button  name={item}  key={index}></Button>
-      })
-     }
+    <div className='flex flex-wrap px-2 py-2 overflow-x-auto scrollbar-hide'>
+      {items?.map((item, index) => (
+        <Button name={item} key={index} />
+      ))}
     </div>
   )
 }

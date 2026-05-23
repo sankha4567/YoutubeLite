@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { toggleMenu } from "../utils/appSlice";
 import { cacheResults } from "../utils/searchSlice";
 import { toggleTheme } from "../utils/themeSlice";
+import { Menu, Sun, Moon, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 const Head = () => {
@@ -53,66 +55,75 @@ const Head = () => {
     dispatch(toggleMenu());
   };
   return (
-    <div className="grid grid-flow-col p-5 m-2 shadow-lg header">
-      <div className="flex col-span-1">
-        <img
-          src="https://www.flowmatters.com/wp-content/uploads/2022/09/Hamburger-menu-1024x512.png"
-          alt="menu"
-          className="h-8 cursor-pointer"
+    <div className="flex items-center px-4 py-3 shadow-lg header">
+      {/* Left — hamburger + logo */}
+      <div className="flex items-center gap-2 w-56 flex-shrink-0">
+        <button
+          className="h-9 w-9 flex items-center justify-center rounded-full hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
           onClick={() => toggleMenuHandeler()}
-        ></img>
-        <a href="/" className="flex items-center">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/128px-YouTube_full-color_icon_%282017%29.svg.png"
-            alt="YouTube"
-            className="h-10 mx-2"
-          ></img>
+          aria-label="Toggle menu"
+        >
+          <Menu className="h-5 w-5" style={{ color: "var(--text-color)" }} />
+        </button>
+        <Link to="/" className="flex items-center gap-2">
+          <img src="/youtube_logo.jpeg" alt="YouTube" className="h-9 rounded-lg" />
           <span className="youtube-text">YouTube</span>
-        </a>
+        </Link>
       </div>
-      <div className="col-span-10 px-10">
-        <div>
-          <input
-            type="text"
-            className="w-1/2  border p-2 rounded-l-full px-5 input-border"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onFocus={() => setShowSuggestion(true)}
-            onBlur={() => setShowSuggestion(false)}
-          ></input>
-          <button className="border py-2 px-5 rounded-r-full button-bg input-border">
-            🔍
-          </button>
-        </div>
-        {showSuggestion && (
-          <div className="absolute px-2 py-2 w-[33rem] shadow-lg suggestions ">
-            <ul>
-              {suggestion?.map((suggest, index) => {
-                return (
-                  <li
-                    className=" py-2 shadow-sm  px-3"
-                    key={index}
-                  >
-                    🔍 {suggest}
-                  </li>
-                );
-              })}
-            </ul>
+
+      {/* Center — search bar, truly centered */}
+      <div className="flex-1 flex justify-center">
+        <div className="relative w-full max-w-xl">
+          <div className="flex items-center border rounded-full px-5 py-2 gap-3 input-border" style={{ backgroundColor: "var(--card-bg)" }}>
+            <input
+              type="text"
+              className="flex-1 bg-transparent outline-none text-sm"
+              style={{ color: "var(--text-color)" }}
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setShowSuggestion(true)}
+              onBlur={() => setShowSuggestion(false)}
+            />
+            <button className="cursor-pointer hover:opacity-70 transition-opacity flex-shrink-0" aria-label="Search">
+              <Search className="h-4 w-4" style={{ color: "var(--text-color)" }} />
+            </button>
           </div>
-        )}
+          {showSuggestion && suggestion?.length > 0 && (
+            <div className="absolute top-full mt-1 px-2 py-2 w-full shadow-lg rounded-xl z-50 suggestions">
+              <ul>
+                {suggestion.map((suggest, index) => (
+                  <li className="py-2 px-3 rounded-lg cursor-pointer flex items-center gap-2" key={index}>
+                    <Search className="h-3 w-3 opacity-50 flex-shrink-0" style={{ color: "var(--text-color)" }} />
+                    {suggest}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
-      <div className="col-span-1 flex items-center">
+
+      {/* Right — theme toggle + avatar */}
+      <div className="flex items-center gap-3 w-24 justify-end flex-shrink-0">
         <button
           onClick={() => dispatch(toggleTheme())}
-          className="h-8 w-8 ml-2 cursor-pointer"
+          className="h-9 w-9 cursor-pointer rounded-full flex items-center justify-center border border-[var(--border-color)] hover:bg-[var(--hover-bg)] transition-colors"
+          aria-label="Toggle theme"
         >
-          {theme === 'light' ? '🌙' : '☀️'}
+          {theme === "light" ? (
+            <Moon className="h-5 w-5" style={{ color: "var(--text-color)" }} />
+          ) : (
+            <Sun className="h-5 w-5" style={{ color: "var(--text-color)" }} />
+          )}
         </button>
-        <img
-          src="https://www.iconpacks.net/icons/2/free-user-icon-3296-thumb.png"
-          alt="user-icon"
-          className="h-8 ml-2"
-        ></img>
+        <div className="w-8 h-8 rounded-full overflow-hidden border border-[var(--border-color)]">
+          <img
+            src="https://www.iconpacks.net/icons/2/free-user-icon-3296-thumb.png"
+            alt="user-icon"
+            className="w-full h-full object-cover"
+          />
+        </div>
       </div>
     </div>
   );

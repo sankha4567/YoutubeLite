@@ -8,17 +8,21 @@ import LiveChat from "./LiveChat";
 const Watchpage = () => {
   const [searchParams] = useSearchParams();
 
+  const videoId = searchParams.get("v");
   const dispatch = useDispatch();
+
   useEffect(() => {
     dispatch(closeMenu());
-  }, []);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [videoId]);
   return (
-    <div className="flex flex-col w-full">
-      <div className="px-5 flex w-full">
-        <div>
+    <div className="flex flex-col w-full p-4" style={{ backgroundColor: "var(--bg-color)", color: "var(--text-color)" }}>
+      <div className="flex gap-4 w-full">
+        <div className="flex-shrink-0">
           <iframe
-            width="900"
-            height="600"
+            className="rounded-xl"
+            width="860"
+            height="500"
             src={"https://www.youtube.com/embed/" + searchParams.get("v")}
             title="YouTube video player"
             frameBorder="0"
@@ -27,7 +31,7 @@ const Watchpage = () => {
             allowFullScreen
           ></iframe>
         </div>
-        <div className="w-full">
+        <div className="flex-1 min-w-0">
           <LiveChat />
         </div>
       </div>
